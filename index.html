@@ -86,3 +86,21 @@ function update(dt){
   if(k.d||k.arrowright)u.so+=.25*fine*dt;
   if(k.w||k.arrowup)u.sd+=.4*fine*dt;
   if(k.s||k.arrowdown)u.sd-=.4*fine*dt;
+  u.so=Math.max(-.35,Math.min(.35,u.so));u.sd=Math.max(.5,Math.min(1.6,u.sd));
+  if(matched(u)){u.hold+=dt;if(u.hold>=L.hold){u.solved=true;S.tun=-1}}else u.hold=Math.max(0,u.hold-dt*2);
+  S.dash=false;
+ }else{
+  // movement
+  let mx=(k.d||k.arrowright?1:0)-(k.a||k.arrowleft?1:0),my=(k.s||k.arrowdown?1:0)-(k.w||k.arrowup?1:0);
+  const m=Math.hypot(mx,my);if(m)mx/=m,my/=m;
+  S.dash=false;
+  if(k.shift&&m){
+   if(S.bat[S.act]<=2&&S.bat[1-S.act]>20)S.act=1-S.act;
+   if(S.bat[S.act]>2){S.dash=true;S.bat[S.act]=Math.max(0,S.bat[S.act]-38*dt);S.rest=.7}
+  }
+  let sp=S.dash?320:140;if(S.inInk)sp*=.5;
+  S.px+=mx*sp*dt;S.py+=my*sp*dt;
+  if(S.dash)S.trail.push({x:S.px,y:S.py,l:.4});
+  S.px=Math.max(14,Math.min(W-14,S.px));S.py=Math.max(50,Math.min(H-14,S.py));
+  for(const o of L.obs){const c=circRect(S.px,S.py,12,o);if(c){S.px+=c.nx*c.pen;S.py+=c.ny*c.pen}}
+ }
