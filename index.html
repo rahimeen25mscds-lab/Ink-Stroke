@@ -77,3 +77,12 @@ function update(dt){
   if(L.drift&&s.age<16){s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.x<40||s.x>760)s.vx*=-1;if(s.y<80||s.y>500)s.vy*=-1}
   if(s.age<16&&Math.hypot(s.x-S.px,s.y-S.py)<s.r)S.inInk=true;
  }
+ S.spills=S.spills.filter(s=>s.age<17.5);
+ if(S.inInk){S.hp-=30*dt;S.shake=.1}else S.hp=Math.min(100,S.hp+3*dt);
+ if(S.hp<=0){S.state='lose';S.msg='The ink swallowed your scroll.';return}
+ if(S.tun>=0){
+  const u=S.units[S.tun],fine=k.shift?.25:1;
+  if(k.a||k.arrowleft)u.so-=.25*fine*dt;
+  if(k.d||k.arrowright)u.so+=.25*fine*dt;
+  if(k.w||k.arrowup)u.sd+=.4*fine*dt;
+  if(k.s||k.arrowdown)u.sd-=.4*fine*dt;
