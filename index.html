@@ -8,3 +8,9 @@
 :root{--bg:#f1e8d0;--fg:#2a2012;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a140c;--fg:#efe3c6}}
 :root[data-theme="dark"]{--bg:#1a140c;--fg:#efe3c6}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+canvas{width:100%;max-width:800px;height:auto;border-radius:8px;touch-action:none;cursor:crosshair}
+p{margin:0;font-size:13px;opacity:.8;text-align:center;padding:0 8px}
+</style>
+</head>
