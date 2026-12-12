@@ -104,3 +104,10 @@ function update(dt){
   S.px=Math.max(14,Math.min(W-14,S.px));S.py=Math.max(50,Math.min(H-14,S.py));
   for(const o of L.obs){const c=circRect(S.px,S.py,12,o);if(c){S.px+=c.nx*c.pen;S.py+=c.ny*c.pen}}
  }
+ S.rest-=dt;
+ if(!S.dash&&S.rest<=0){S.bat[1-S.act]=Math.min(100,S.bat[1-S.act]+14*dt);S.bat[S.act]=Math.min(100,S.bat[S.act]+6*dt)}
+ for(const t of S.trail)t.l-=dt;S.trail=S.trail.filter(t=>t.l>0);
+ // exit
+ const ex=L.exit;
+ if(S.units.every(u=>u.solved)&&S.px>ex.x-10&&S.py>ex.y&&S.py<ex.y+ex.h)S.state=S.i===levels.length-1?'win':'clear';
+}
