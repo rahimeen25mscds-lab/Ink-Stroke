@@ -137,3 +137,12 @@ function draw(){
  g.fillStyle=open?'rgba(80,200,120,.45)':'rgba(180,60,50,.35)';g.fillRect(ex.x,ex.y,ex.w,ex.h);
  g.strokeStyle=open?'#2f9a58':'#9a2f28';g.lineWidth=3;g.strokeRect(ex.x,ex.y,ex.w,ex.h);
  if(!open){g.beginPath();for(let y=ex.y+10;y<ex.y+ex.h;y+=22){g.moveTo(ex.x,y);g.lineTo(ex.x+ex.w,y)}g.stroke()}
+ g.textAlign='center';g.font='bold 12px Georgia';
+ S.units.forEach((u,i)=>{
+  const sx=ex.x+ex.w/2,sy=ex.y-18-i*26;
+  g.fillStyle=u.solved?u.col:'#5a4a38';g.beginPath();g.arc(sx,sy,11,0,7);g.fill();
+  g.fillStyle='#fff';g.fillText(u.el,sx,sy+4);
+ });
+ // units
+ S.units.forEach((u,i)=>{
+  g.fillStyle=u.solved?'rgba(80,200,120,.35)':'rgba(255,255,255,.35)';g.beginPath();g.arc(u.x,u.y,34,0,7);g.fill();
