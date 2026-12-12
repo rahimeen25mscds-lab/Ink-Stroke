@@ -59,3 +59,21 @@ function spawnSpill(){
   S.spills.push({x,y,r:18,rmax:L.rmax*(.8+Math.random()*.4),age:0,tele:1,vx:Math.cos(a)*L.drift,vy:Math.sin(a)*L.drift,seed:Math.random()*100});
   return;
  }
+}
+function update(dt){
+ S.clk+=dt;S.shake=Math.max(0,S.shake-dt);
+ if(S.state!=='play')return;
+ S.t+=dt;
+ const k=S.keys;
+ // ink
+ S.spT-=dt;
+ const live=S.spills.filter(s=>s.age<16).length;
+ if(S.spT<=0&&live<L.max){spawnSpill();S.spT=L.every}else if(S.spT<=0)S.spT=1;
+ S.inInk=false;
+ for(const s of S.spills){
+  if(s.tele>0){s.tele-=dt;continue}
+  s.age+=dt;
+  s.r=18+(s.rmax-18)*Math.min(1,s.age/6);
+  if(L.drift&&s.age<16){s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.x<40||s.x>760)s.vx*=-1;if(s.y<80||s.y>500)s.vy*=-1}
+  if(s.age<16&&Math.hypot(s.x-S.px,s.y-S.py)<s.r)S.inInk=true;
+ }
