@@ -219,3 +219,19 @@ function overlay(){
 }
 function advance(){
  if(S.state==='intro')S.state='play';
+ else if(S.state==='clear')start(S.i+1);
+ else if(S.state==='win')start(0);
+ else if(S.state==='lose')start(S.i,'play');
+}
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(k==='e'){if(!e.repeat)interact()}
+ else if(k==='escape'){if(S.tun>=0)S.tun=-1}
+ else if(k==='enter'||k===' '){e.preventDefault();advance()}
+ else if(k==='r')start(S.i,'play');
+ else{S.keys[k]=true;if(k.startsWith('arrow'))e.preventDefault()}
+});
+addEventListener('keyup',e=>{S.keys[e.key.toLowerCase()]=false});
+function pos2(e){const r=C.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+C.addEventListener('pointerdown',e=>{
+ const p=pos2(e);
