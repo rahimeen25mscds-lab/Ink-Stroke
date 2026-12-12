@@ -235,3 +235,25 @@ addEventListener('keyup',e=>{S.keys[e.key.toLowerCase()]=false});
 function pos2(e){const r=C.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
 C.addEventListener('pointerdown',e=>{
  const p=pos2(e);
+ if(S.state!=='play'){advance();return}
+ if(p.x>=600&&p.x<=700&&p.y<=31){start(S.i,'play');return}
+ if(S.tun>=0&&p.y>340){S.drag=p.x;return}
+ if(S.tun<0){
+  let best=-1,bd=40;
+  S.units.forEach((u,i)=>{const d=Math.hypot(u.x-p.x,u.y-p.y);if(!u.solved&&d<bd&&Math.hypot(u.x-S.px,u.y-S.py)<62){bd=d;best=i}});
+  if(best>=0)S.tun=best;
+ }
+});
+C.addEventListener('pointermove',e=>{
+ if(S.drag!==null&&S.tun>=0){const p=pos2(e),u=S.units[S.tun];u.so=Math.max(-.35,Math.min(.35,u.so+(p.x-S.drag)/640));S.drag=p.x}
+});
+addEventListener('pointerup',()=>{S.drag=null});
+C.addEventListener('wheel',e=>{
+ if(S.tun>=0&&S.state==='play'){e.preventDefault();const u=S.units[S.tun];u.sd=Math.max(.5,Math.min(1.6,u.sd-Math.sign(e.deltaY)*.01))}
+},{passive:false});
+let last=performance.now();
+function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;update(dt);draw();requestAnimationFrame(loop)}
+start(0);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
