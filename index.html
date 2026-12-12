@@ -180,3 +180,15 @@ function draw(){
  if(S.state!=='play')overlay();
 }
 function bar(x,y,w,h,f,col,lab){
+ g.fillStyle='#333';g.fillRect(x,y,w,h);g.fillStyle=col;g.fillRect(x,y,w*Math.max(0,f),h);
+ g.strokeStyle='#fff';g.lineWidth=1;g.strokeRect(x,y,w,h);
+ g.fillStyle='#fff';g.font='bold 11px Georgia';g.textAlign='left';g.fillText(lab,x+4,y+12);
+}
+function strip(y,lines,col,tag){
+ if(!rainbow){rainbow=g.createLinearGradient(80,0,720,0);for(let i=0;i<=10;i++)rainbow.addColorStop(i/10,`hsl(${280-i*28},85%,58%)`)}
+ g.fillStyle=rainbow;g.fillRect(80,y,640,38);
+ g.lineCap='round';
+ for(const p of lines){const x=80+p*640;g.strokeStyle='#120c06';g.lineWidth=4;g.beginPath();g.moveTo(x,y+2);g.lineTo(x,y+36);g.stroke()}
+ g.fillStyle='#f3e6c6';g.font='12px Georgia';g.textAlign='left';g.fillText(tag,80,y-5);
+}
+function panel(){
