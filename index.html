@@ -117,3 +117,12 @@ function interact(){
  let best=-1,bd=62;
  S.units.forEach((u,i)=>{const d=Math.hypot(u.x-S.px,u.y-S.py);if(!u.solved&&d<bd){bd=d;best=i}});
  if(best>=0)S.tun=best;
+}
+function blob(s,alpha){
+ g.globalAlpha=alpha;g.fillStyle='#14100c';
+ g.beginPath();g.arc(s.x,s.y,s.r,0,7);g.fill();
+ for(let i=0;i<6;i++){const a=s.seed+i*1.05;g.beginPath();g.arc(s.x+Math.cos(a)*s.r*.85,s.y+Math.sin(a)*s.r*.85,s.r*.38,0,7);g.fill()}
+ g.globalAlpha=1;
+}
+function draw(){
+ g.save();if(S.shake)g.translate((Math.random()-.5)*5,(Math.random()-.5)*5);
