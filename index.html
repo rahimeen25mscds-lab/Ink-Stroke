@@ -126,3 +126,14 @@ function blob(s,alpha){
 }
 function draw(){
  g.save();if(S.shake)g.translate((Math.random()-.5)*5,(Math.random()-.5)*5);
+ g.fillStyle='#e8d9b0';g.fillRect(-10,0,W+20,H);
+ g.strokeStyle='rgba(120,90,40,.12)';g.lineWidth=1;
+ for(let y=60;y<H;y+=26){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+ g.strokeStyle='#8a6a3a';g.lineWidth=6;g.strokeRect(6,42,W-12,H-48);
+ // obstacles (scroll rods)
+ for(const o of L.obs){g.fillStyle='#7a4e2a';g.fillRect(o.x,o.y,o.w,o.h);g.fillStyle='#b88a52';g.fillRect(o.x,o.y,5,o.h)}
+ // exit gate
+ const ex=L.exit,open=S.units.every(u=>u.solved);
+ g.fillStyle=open?'rgba(80,200,120,.45)':'rgba(180,60,50,.35)';g.fillRect(ex.x,ex.y,ex.w,ex.h);
+ g.strokeStyle=open?'#2f9a58':'#9a2f28';g.lineWidth=3;g.strokeRect(ex.x,ex.y,ex.w,ex.h);
+ if(!open){g.beginPath();for(let y=ex.y+10;y<ex.y+ex.h;y+=22){g.moveTo(ex.x,y);g.lineTo(ex.x+ex.w,y)}g.stroke()}
