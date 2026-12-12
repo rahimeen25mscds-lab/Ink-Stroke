@@ -192,3 +192,16 @@ function strip(y,lines,col,tag){
  g.fillStyle='#f3e6c6';g.font='12px Georgia';g.textAlign='left';g.fillText(tag,80,y-5);
 }
 function panel(){
+ const u=S.units[S.tun];
+ g.fillStyle='rgba(30,20,10,.93)';g.fillRect(20,340,760,170);
+ g.strokeStyle=u.col;g.lineWidth=3;g.strokeRect(20,340,760,170);
+ g.fillStyle='#fff';g.font='bold 15px Georgia';g.textAlign='left';g.fillText('Tuning '+u.nm+' lock ('+u.el+')',34,362);
+ strip(388,u.b.map(b=>tpos(u,b)),u.col,'Lock pattern (target)');
+ strip(448,u.b.map(b=>pos(u,b)),u.col,'Your spectrum');
+ g.fillStyle=u.col;
+ for(const b of u.b){const x=80+tpos(u,b)*640;g.beginPath();g.moveTo(x,488);g.lineTo(x-6,498);g.lineTo(x+6,498);g.closePath();g.fill()}
+ g.fillStyle='#f3e6c6';g.font='12px Georgia';
+ g.textAlign='right';g.fillText('A/D shift  W/S spread  Shift = fine  E = leave',770,362);
+ g.fillStyle='#333';g.fillRect(560,372,200,8);g.fillStyle='#6bd08a';g.fillRect(560,372,200*Math.min(1,u.hold/L.hold),8);
+}
+function wrap(t,x,y,w,lh){let line='';for(const word of t.split(' ')){const test=line+word+' ';if(g.measureText(test).width>w&&line){g.fillText(line,x,y);line=word+' ';y+=lh}else line=test}g.fillText(line,x,y)}
