@@ -42,3 +42,12 @@ function start(i,state){
   keys:{},trail:[],shake:0,msg:'',inInk:false,drag:null};
  S.units.forEach(u=>{u.so=0;u.sd=1});
 }
+function pos(u,b){return .5+u.so+(b-.5)*u.sd}
+function tpos(u,b){return .5+u.to+(b-.5)*u.td}
+function matched(u){return u.b.every(b=>Math.abs(pos(u,b)-tpos(u,b))<L.tol)}
+function circRect(x,y,r,o){
+ const cx=Math.max(o.x,Math.min(x,o.x+o.w)),cy=Math.max(o.y,Math.min(y,o.y+o.h));
+ const dx=x-cx,dy=y-cy,d2=dx*dx+dy*dy;
+ if(d2<r*r){const d=Math.sqrt(d2)||.01;return{nx:dx/d,ny:dy/d,pen:r-d}}
+ return null;
+}
