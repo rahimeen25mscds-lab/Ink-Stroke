@@ -34,3 +34,11 @@ const levels=[
   obs:[{x:260,y:60,w:16,h:200},{x:260,y:340,w:16,h:160},{x:520,y:60,w:16,h:140},{x:520,y:260,w:16,h:240}],
   intro:'Drifting ink spills now roam the studio and block routes. Dash sparingly: the dual battery swaps when one runs dry, but both can empty. Solve all three locks and escape.'}
 ];
+let L,S,rainbow;
+function start(i,state){
+ L=levels[i];
+ S={i,t:0,clk:0,state:state||'intro',px:L.start.x,py:L.start.y,hp:100,bat:[100,100],act:0,rest:0,dash:false,
+  units:L.units.map(u=>({...u,so:0,sd:1,hold:0,solved:false,to:u.o,td:u.d})),tun:-1,spills:[],spT:L.grace,
+  keys:{},trail:[],shake:0,msg:'',inInk:false,drag:null};
+ S.units.forEach(u=>{u.so=0;u.sd=1});
+}
