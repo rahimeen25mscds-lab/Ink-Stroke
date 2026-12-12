@@ -146,3 +146,13 @@ function draw(){
  // units
  S.units.forEach((u,i)=>{
   g.fillStyle=u.solved?'rgba(80,200,120,.35)':'rgba(255,255,255,.35)';g.beginPath();g.arc(u.x,u.y,34,0,7);g.fill();
+  g.fillStyle=u.col;g.beginPath();g.moveTo(u.x,u.y-20);g.lineTo(u.x+18,u.y+14);g.lineTo(u.x-18,u.y+14);g.closePath();g.fill();
+  g.strokeStyle='#2a2012';g.lineWidth=2;g.stroke();
+  g.fillStyle='#2a2012';g.font='bold 13px Georgia';g.fillText(u.el,u.x,u.y+8);
+  if(u.solved){g.fillStyle='#2f9a58';g.font='bold 18px Georgia';g.fillText('\u2713',u.x+24,u.y-16)}
+  else if(S.tun<0&&Math.hypot(u.x-S.px,u.y-S.py)<62){g.fillStyle='#2a2012';g.font='13px Georgia';g.fillText('E: tune '+u.nm,u.x,u.y-34)}
+ });
+ // spills
+ for(const s of S.spills){
+  if(s.tele>0){g.strokeStyle='rgba(20,16,12,.7)';g.setLineDash([6,6]);g.lineWidth=2;g.beginPath();g.arc(s.x,s.y,s.rmax*.6*(1-s.tele*.3),0,7);g.stroke();g.setLineDash([])}
+  else blob(s,s.age>16?Math.max(0,1-(s.age-16)/1.5):.92);
