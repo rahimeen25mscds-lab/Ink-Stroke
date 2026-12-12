@@ -19,3 +19,10 @@ p{margin:0;font-size:13px;opacity:.8;text-align:center;padding:0 8px}
 <p>WASD/arrows move · Shift dash (drains battery) · E tune a spectroscope · in tuning: A/D shift, W/S disperse, Shift = fine, drag/wheel also work · R restart</p>
 <script>
 const C=document.getElementById('c'),g=C.getContext('2d'),W=800,H=520;
+const levels=[
+ {name:'Level 1: Tutorial Studio',tol:.016,hold:.6,grace:20,every:8,max:3,rmax:55,drift:0,
+  start:{x:70,y:300},exit:{x:750,y:220,w:40,h:120},
+  units:[{x:200,y:140,el:'H',nm:'Hydrogen',col:'#d9483f',b:[.2,.45,.7],o:.12,d:1.2},
+         {x:430,y:430,el:'Na',nm:'Sodium',col:'#d9a31f',b:[.15,.5,.8],o:-.1,d:.85}],
+  obs:[{x:300,y:100,w:16,h:180},{x:540,y:300,w:16,h:190}],
+  intro:'Walk to a spectroscope and press E. Shift the lines with A/D and spread them with W/S until your spectrum matches the lock pattern. Solve every lock, then reach the gate. Ink spills begin to bloom after a short grace period.'},
