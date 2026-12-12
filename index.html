@@ -51,3 +51,11 @@ function circRect(x,y,r,o){
  if(d2<r*r){const d=Math.sqrt(d2)||.01;return{nx:dx/d,ny:dy/d,pen:r-d}}
  return null;
 }
+function spawnSpill(){
+ for(let k=0;k<20;k++){
+  const x=60+Math.random()*680,y=70+Math.random()*430;
+  if(Math.hypot(x-S.px,y-S.py)<110)continue;
+  const a=Math.random()*6.28;
+  S.spills.push({x,y,r:18,rmax:L.rmax*(.8+Math.random()*.4),age:0,tele:1,vx:Math.cos(a)*L.drift,vy:Math.sin(a)*L.drift,seed:Math.random()*100});
+  return;
+ }
