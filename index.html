@@ -169,3 +169,14 @@ function draw(){
  g.fillStyle='rgba(30,20,10,.92)';g.fillRect(-10,0,W+20,36);
  g.fillStyle='#fff';g.font='bold 15px Georgia';g.textAlign='left';g.fillText(L.name,10,23);
  bar(235,10,110,16,S.hp/100,S.hp<35?'#ff6a5a':'#6bd08a','Ink');
+ bar(365,10,60,16,S.bat[0]/100,S.act===0?'#ffd34d':'#8a7a3a','A');
+ bar(435,10,60,16,S.bat[1]/100,S.act===1?'#ffd34d':'#8a7a3a','B');
+ g.fillStyle='#fff';g.textAlign='left';g.font='13px Georgia';g.fillText('Time '+S.t.toFixed(0)+'s',515,23);
+ g.fillStyle='#8a4a5a';g.fillRect(600,5,100,26);g.fillStyle='#fff';g.textAlign='center';g.font='bold 12px Georgia';g.fillText('RESTART [R]',650,22);
+ g.fillStyle='#fff';g.textAlign='left';g.font='13px Georgia';g.fillText('Locks '+S.units.filter(u=>u.solved).length+'/'+S.units.length,712,23);
+ if(S.dash){g.fillStyle='#ffd34d';g.font='bold 11px Georgia';g.fillText('DASH',515,34)}
+ g.restore();
+ if(S.tun>=0)panel();
+ if(S.state!=='play')overlay();
+}
+function bar(x,y,w,h,f,col,lab){
