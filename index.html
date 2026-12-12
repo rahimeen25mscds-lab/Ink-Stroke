@@ -111,3 +111,9 @@ function update(dt){
  const ex=L.exit;
  if(S.units.every(u=>u.solved)&&S.px>ex.x-10&&S.py>ex.y&&S.py<ex.y+ex.h)S.state=S.i===levels.length-1?'win':'clear';
 }
+function interact(){
+ if(S.state!=='play')return;
+ if(S.tun>=0){S.tun=-1;return}
+ let best=-1,bd=62;
+ S.units.forEach((u,i)=>{const d=Math.hypot(u.x-S.px,u.y-S.py);if(!u.solved&&d<bd){bd=d;best=i}});
+ if(best>=0)S.tun=best;
